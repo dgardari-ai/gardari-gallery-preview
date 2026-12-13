@@ -86,25 +86,73 @@
     return `<section class="drawer-related" aria-label="Близкие работы"><span class="drawer-related-rule" aria-hidden="true"></span><div class="drawer-related-grid">${relatedWorks(w).map(other=>`<button type="button" class="work-card" data-related-work="${esc(other.id)}" aria-label="Открыть: ${esc(other.title)}"><span class="work-card-visual"><img${window.GalleryImages.attributes(resolveMedia(other.cover||(other.images||[]).find(isArtworkImage)?.url||''),"card")} loading="lazy" decoding="async" src="${safeHref(other.cover||(other.images||[]).find(isArtworkImage)?.url||'')}" alt="${esc(other.title)}"></span><span class="work-card-copy"><span class="work-card-title">${esc(other.title)}</span>${other.series?`<span class="work-card-label">${esc(other.series)}</span>`:''}</span></button>`).join('')}</div></section>`;
   }
 
+  // Only expose channels with a usable address. Mail is the published gallery inbox.
   let purchaseDialog=null;
-  function ensurePurchaseDialog(){
-    if(purchaseDialog)return purchaseDialog;
- const asset = (document.body.hasAttribute('data-artwork-page') ? '../' : '') + 'vmg-designer-assets/83849c1ddd3e7ef0813d536f55d56f459f357cc2d066d36c23589704554ede3a.jpg';
- const purchase=document.createElement('dialog');purchase.className='purchase-dialog';purchase.setAttribute('aria-label','Согласовать покупку работы');
- purchase.innerHTML=`<button type="button" class="purchase-close" aria-label="Закрыть окно покупки">×</button><img class="purchase-portrait"${window.GalleryImages.attributes(asset,"portrait")} src="${asset}" alt="Денис Гардари"><p class="purchase-message">Чтобы согласовать покупку этой работы, свяжитесь со мной в удобном вам мессенджере.</p><div class="purchase-contacts"><button type="button" class="gallery-action-button" aria-disabled="true">НАПИСАТЬ В TELEGRAM</button><button type="button" class="gallery-action-button" aria-disabled="true">НАПИСАТЬ В ВК МЕССЕНДЖЕРЕ</button><button type="button" class="gallery-action-button" aria-disabled="true">НАПИСАТЬ В МАКС</button></div>`;
- document.body.append(purchase);
- purchase.querySelector('.purchase-close').onclick=()=>purchase.close();
- purchase.addEventListener('click',event=>{if(event.target!==purchase)return;const r=purchase.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)purchase.close();});
- purchaseDialog=purchase;return purchase;
-
+  function purchaseInfo(w) {
+    const title=w.title.trim();
+    const category=w.medium;
+    const url=document.body.hasAttribute('data-artwork-page')
+      ? document.querySelector('link[rel=canonical]')?.href
+      : null;
+    const subject='Галерея Гардари — «'+title+'» ('+category+')';
+    const body='Здравствуйте! Меня интересует работа «'+title+'» ('+category+').'+
+      (url?'\r\n'+url:'')+'\r\n\r\n';
+    return {title, href:'mailto:gallery@gardari.art?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
+  }
+  function ensurePurchaseDialog(w){
+    if(!purchaseDialog){
+      const asset=(document.body.hasAttribute('data-artwork-page')?'../':'')+'vmg-designer-assets/83849c1ddd3e7ef0813d536f55d56f459f357cc2d066d36c23589704554ede3a.jpg';
+      const dialog=document.createElement('dialog');
+      dialog.className='purchase-dialog';
+      dialog.setAttribute('aria-label','Связаться с галереей');
+      dialog.innerHTML=`<button type="button" class="purchase-close" aria-label="Закрыть окно покупки">×</button>
+        <img class="purchase-portrait"${window.GalleryImages.attributes(asset,'portrait')} src="${asset}" alt="Денис Гардари">
+        <p class="purchase-message"></p><div class="purchase-contacts"></div>`;
+      dialog.querySelector('.purchase-close').addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',event=>{
+        if(event.target!==dialog)return;
+        const r=dialog.getBoundingClientRect();
+        if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+      });
+      document.body.append(dialog);
+      purchaseDialog=dialog;
+    }
+    const contact=purchaseInfo(w);
+    const group=purchaseDialog.querySelector('.purchase-contacts');
+    group.replaceChildren();
+    function add(label,href){
+      const link=document.createElement('a');
+      link.className='gallery-action-button';
+      link.textContent=label;
+      link.href=href;
+      if(href.startsWith('https:')){link.target='_blank';link.rel='noopener noreferrer';}
+      group.append(link);
+    }
+    purchaseDialog.querySelector('.purchase-message').textContent=
+      'Чтобы уточнить условия покупки работы «'+contact.title+'», напишите в галерею.';
+    const saved=window.GARDARI_GALLERY_SETTINGS?.fields||{};
+    for(let n=0;n<3;n++){
+      const prefix='page:contacts:action:contacts-1:'+n+':';
+      const href=saved[prefix+'href']?.trim(),label=saved[prefix+'label'];
+      if(!href||!label)continue;
+      try{if(new URL(href).protocol==='https:')add(label,href);}catch{}
+    }
+    add('НАПИСАТЬ В ГАЛЕРЕЮ',contact.href);
+    const address=document.createElement('span');
+    address.className='purchase-email';
+    address.textContent='gallery@gardari.art';
+    group.append(address);
+    return purchaseDialog;
   }
 
-  function wirePurchase(button) {
-    if (!button) return;
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      const popup = ensurePurchaseDialog();
-      if (!popup.open) popup.showModal();
+  function wirePurchase(button,work) {
+    if(!button || !window.HTMLDialogElement?.prototype.showModal)return;
+    button.hidden=false;
+    button.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      const popup=ensurePurchaseDialog(work);
+      if(!popup.open){popup.showModal();popup.scrollTop=0;}
     });
   }
 
@@ -120,12 +168,26 @@
       event.preventDefault();
       opener = link;
       photo.alt = link.querySelector("img").alt || link.getAttribute("aria-label").replace(/^Увеличить: /, "");
-      photo.src = link.href;
+      const status = dialog.querySelector('[role=status]');
+      status.hidden = false;
+      status.textContent = 'Загрузка фотографии…';
+      photo.hidden = true;
+      photo.onload = () => { if(dialog.open){status.hidden=true;photo.hidden=false;} };
+      photo.onerror = () => {
+        if(!dialog.open)return;
+        status.textContent='Не удалось загрузить фотографию. ';
+        const retry=document.createElement('button');
+        retry.className='gallery-action-button';retry.textContent='Повторить';
+        retry.onclick=()=>{ status.textContent='Загрузка фотографии…'; photo.src=link.href; };
+        status.append(retry);
+      };
       dialog.showModal();
+      photo.src = link.href;
     });
     dialog.querySelector(".work-image-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => {
       if (dialog.open) return;
+      photo.onload=photo.onerror=null;
       photo.removeAttribute("src");
       opener?.focus({preventScroll: true});
       opener = null;
@@ -135,16 +197,19 @@
   function workDetails(w, options = {}) {
     const price=w.currentPrice ?? w.historicalPrice;
     const saleState=options.saleState || w.saleStatus || (/не прода[её]тся/i.test(price||'') ? 'not-for-sale' : /продан/i.test(price||'') ? 'sold' : 'price');
-    const displayPrice=saleState==='sold'?(w.saleLabel||'ПРОДАНО'):saleState==='not-for-sale'?'НЕ ПРОДАЁТСЯ':price;
     const canBuy=saleState==='price' && !!(price || w.sizePrices) && !/продан|не прода[её]тся/i.test(price||'');
+    // Keep old offers in the immutable corpus. Avoid asserting an unverified amount or year.
+    const historical=canBuy && !w.offerConfirmedAt;
+    const displayPrice=saleState==='sold'?(w.saleLabel||'ПРОДАНО'):saleState==='not-for-sale'?'НЕ ПРОДАЁТСЯ':historical?'Уточнить у автора':price;
+    const sizes=saleState==='price' ? String(w.sizePrices||'').split(' | ')
+      .map(row=>historical?row.split(/\s+[-–—]\s+/)[0]:row).join('\n') : '';
     const fields = [
-      ["НАПРАВЛЕНИЕ", w.medium], ["СЕРИЯ", w.series], ["ГОД", w.year || "2020"],
-      ["ТЕХНИКА", w.technique], ["РАЗМЕР", w.dimensions],
-      ["ТИРАЖ", w.edition], ["РАЗМЕР / ЦЕНА", saleState==='price' ? String(w.sizePrices||'').split(' | ').join('\n') : ''],
-      ["ЦЕНА", displayPrice]
-    ].filter((entry) => entry[1]).map(([label, value]) =>
-      [label, String(value).replace(/(?<!\d)\.|\.(?!\d)/g, "")]);
-    return {fields, canBuy};
+      ['НАПРАВЛЕНИЕ', w.medium], ['СЕРИЯ', w.series], ['ГОД', w.year],
+      ['ТЕХНИКА', w.technique], ['РАЗМЕР', w.dimensions],
+      ['ТИРАЖ', w.edition], [historical?'ФОРМАТЫ':'РАЗМЕР / ЦЕНА', sizes],
+      ['ЦЕНА', displayPrice]
+    ].filter(([,v])=>v).map(([label,v])=>[label,String(v).trimEnd().replace(/\.$/,'')]);
+    return {fields,canBuy,historical};
   }
 
   function openWork(id, options = {}) {
@@ -156,21 +221,27 @@
       ? state.visible : state.works.filter((v) => v.medium === w.medium);
     const index = currentList.findIndex((v) => v.id === id) + 1;
     $("#work-counter").textContent = String(index).padStart(2,"0") + "/" + String(currentList.length).padStart(2,"0");
-    const {fields, canBuy} = workDetails(w, options);
+    const {fields, canBuy, historical} = workDetails(w, options);
     const galleryImages = (w.images || []).filter(isArtworkImage);
     const coverUrl = w.cover || galleryImages[0]?.url || "";
-    const additionalImages = galleryImages.filter((img) => img.url !== coverUrl);
+    const seen=new Set([resolveMedia(coverUrl)]);
+    const additionalImages=galleryImages.filter(img=>{
+      const src=resolveMedia(img.url);if(seen.has(src))return false;
+      seen.add(src);return true;
+    });
     const description = workNarrative(w);
     $("#drawer-content").innerHTML = `
       <img class="drawer-cover" src="${safeHref(coverUrl)}" alt="${esc(w.title)}"${imageDimensions(galleryImages.find(image=>image.url===coverUrl))}>
       <h2 class="drawer-title" id="work-title">${esc(w.title)}</h2>
       <div class="drawer-kicker">${esc(w.series || w.medium)}</div>
-      <div class="drawer-meta-wrap${canBuy ? " has-purchase" : ""}${w.sizePrices ? " has-size-prices" : ""}"><span class="work-facts-rule" id="work-facts-top" aria-hidden="true"></span><dl class="drawer-meta">${fields.map(([label, value])=>`<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl><div class="drawer-facts-footer"><span class="work-facts-rule work-facts-rule--bottom" id="work-facts-bottom" aria-hidden="true"></span>${canBuy?`<button type="button" class="gallery-action-button drawer-buy">КУПИТЬ ЭТУ РАБОТУ</button>`:""}</div></div>
+      <div class="drawer-meta-wrap${canBuy ? " has-purchase" : ""}${w.sizePrices ? " has-size-prices" : ""}"><span class="work-facts-rule" id="work-facts-top" aria-hidden="true"></span><dl class="drawer-meta">${fields.map(([label, value])=>`<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl><div class="drawer-facts-footer"><span class="work-facts-rule work-facts-rule--bottom" id="work-facts-bottom" aria-hidden="true"></span>${canBuy?`<button type="button" class="gallery-action-button drawer-buy">${historical?'УТОЧНИТЬ ЦЕНУ':'КУПИТЬ ЭТУ РАБОТУ'}</button>`:""}</div></div>
       ${description ? `<div class="drawer-story">${narrativeMarkup(description)}</div>` : ""}
       ${additionalImages.length ? `<div class="drawer-gallery">${additionalImages.map((img)=>`<img loading="lazy" decoding="async" src="${safeHref(img.url)}" alt="${esc(w.title)} — дополнительное изображение"${imageDimensions(img)}>`).join("")}</div>` : ""}
       ${relatedMarkup(w)}`;
-    document.querySelectorAll('[data-related-work]').forEach(button=>button.addEventListener('click',()=>openWork(button.dataset.relatedWork)));
-    wirePurchase(document.querySelector('.drawer-buy'));
+    document.querySelectorAll('[data-related-work]').forEach(button=>button.addEventListener('click',()=>{
+      if(openWork(button.dataset.relatedWork))document.querySelector('#drawer-close').focus({preventScroll:true});
+    }));
+    wirePurchase(document.querySelector('.drawer-buy'),w);
     const dialog = $("#work-dialog");
     if (!dialog.open) dialog.showModal();
     $("#drawer-content").scrollTop = Math.max(0, Number(options.scrollTop)||0);
@@ -334,7 +405,10 @@
   if(typeof module==='object'&&module.exports)module.exports={workNarrative,narrativeMarkup,isArtworkImage,canonicalSeries,canonicalWork,workDetails,relatedWorks};
   if(typeof document==='undefined')return;
   if(document.body.hasAttribute('data-artwork-page')) {
-    wirePurchase(document.querySelector('.drawer-buy'));
+    wirePurchase(document.querySelector('.drawer-buy'),{
+      title:document.querySelector('#work-title').textContent,
+      medium:document.querySelector('.drawer-meta dd').textContent
+    });
     wireWorkPhotos();
     return;
   }

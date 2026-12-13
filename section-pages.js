@@ -39,13 +39,13 @@
   const page=document.body.dataset.page;
   const data=window.GARDARI_SECTION_PAGES?.[page];
   if (!data?.slides?.length) {
-    document.querySelector('#gallery-layout').innerHTML='<p class="section-error" role="status">Материалы раздела пока недоступны.</p>';
+    if(!document.querySelector('.initial-pair'))document.querySelector('#gallery-layout').innerHTML='<p class="section-error" role="status">Материалы раздела пока недоступны.</p>';
     return;
   }
   const {value,crop}=window.GalleryCustomization;
   window.GARDARI_GALLERY_SECTION={...data,slides:data.slides};
   const title=document.querySelector('#page-title');
-  title.textContent=value(`gallery:${data.slides[0].id}:title`,data.title);
+  title.textContent=page==='contacts' ? data.title : value(`gallery:${data.slides[0].id}:title`,data.title);
   document.querySelector('.matrix-frame').setAttribute('aria-label',data.title);
 
   // Reuse the current Gallery's authored typography without rewriting its fields.
@@ -92,6 +92,21 @@
   function renderCards(host,selected) {
     const ids=selected.map(work=>work.id);
     const workNavigation = window.GalleryWorkNavigation;
+    const existing=Array.from(host.querySelectorAll('a[data-work]'));
+    // Keep the parser-created nodes, their images and keyboard position.
+    if (existing.length===ids.length && existing.every((link,i)=>link.dataset.work===ids[i])) {
+      existing.forEach((link,i)=>{
+        const id=ids[i];
+        if(workNavigation){
+          link.href=workNavigation.href(id);
+          if(workNavigation.editorCanvas){link.target='_blank';link.rel='noopener';}
+        }
+        crop(link.querySelector('img'),id);
+      });
+      host.setAttribute('aria-busy','false');
+      host.dataset.workCount=String(ids.length);
+      return ids;
+    }
     host.replaceChildren();
     for(const work of selected) {
       const href = workNavigation?.href(work.id);

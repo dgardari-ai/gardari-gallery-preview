@@ -117,13 +117,10 @@
   window.GalleryNavigation={pages};
   const menuIds = ["home","gallery","painting","digital","glass","artist","contacts"];
   const sections = ["Главная", "Галерея", "Живопись", "Диджитал", "Стекло", "Художник", "Контакты"];
-  $("#section-tabs").innerHTML = sections.map((originalName, index) => { const id=menuIds[index], name=value(`menu:${id}:label`,originalName); return `<button type="button" class="section-tab" data-menu="${id}" aria-label="${esc(name)}" aria-pressed="${id === page}"${pages[id]?"":" disabled"}>
+  $("#section-tabs").innerHTML = sections.map((originalName, index) => { const id=menuIds[index], name=value(`menu:${id}:label`,originalName); return `<a href="${esc(pageHref(pages[id]))}" class="section-tab" data-menu="${id}" aria-label="${esc(name)}"${id===page?' aria-current="page"':''}>
     <svg class="tab-outline" viewBox="0 0 78.666667 78.666667" aria-hidden="true" focusable="false"><path d="${tilePath}"></path></svg>
-    <span class="tab-number">${esc(value(`menu:${id}:number`, String(index + 1).padStart(2, "0")))}</span><span class="tab-name"${id===page ? ` style="color:${esc(value(`menu:${id}:activeColor`,"#202124"))}"` : ""}>${esc(name)}</span>
-  </button>`; }).join("");
-  document.querySelectorAll("[data-menu]:enabled").forEach(button=>button.addEventListener("click",()=>{
-    location.href=pageHref(pages[button.dataset.menu]);
-  }));
+    <span class="tab-number" aria-hidden="true">${esc(value(`menu:${id}:number`, String(index + 1).padStart(2, "0")))}</span><span class="tab-name"${id===page ? ` style="color:${esc(value(`menu:${id}:activeColor`,"#202124"))}"` : ""}>${esc(name)}</span>
+  </a>`; }).join("");
 
   if(artworkPage)return;
   if(releaseKey||editorFrame){const brand=document.querySelector('.brand-pill');if(brand)brand.href=pageHref(pages.home);}
@@ -158,7 +155,7 @@
     matrixFrame.style.setProperty('--header-min-frame-width',requiredHeaderFrame(number('header:tileSize',55.066667),number('header:tabGap',4),diameter,inset)+'px');
     const width=nav.clientWidth,tile=number('header:tileSize',55.066667),minimum=number('header:tabGap',4);
     if(width>0)header.style.setProperty('--computed-tab-gap',Math.max(minimum,(width-menuIds.length*tile)/(menuIds.length-1))+'px');
-    const selected=nav.querySelector('[aria-pressed="true"]');
+    const selected=nav.querySelector('[aria-current]');
     if(selected){
       const box=nav.getBoundingClientRect(),item=selected.getBoundingClientRect();
       if(item.right>box.right)nav.scrollLeft+=item.right-box.right;
@@ -177,11 +174,11 @@
 (() => {
   'use strict';
   if (document.body.hasAttribute('data-artwork-page')) return;
-  const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const gate=window.GalleryEntrance={quoteReady:false,afterReveal(callback){pendingQuote=callback;}};
   const ease='cubic-bezier(.16,1,.3,1)';
   let pendingQuote=null, shell=null, generation=0, headerAnimations=[], orbAnimations=[];
-  root.classList.add('gallery-enter-pending');
+
   function releaseQuote(){gate.quoteReady=true;const callback=pendingQuote;pendingQuote=null;callback?.();}
   function cancel(){for(const animation of [...headerAnimations,...orbAnimations])animation.cancel();headerAnimations=[];orbAnimations=[];}
   function play(withArtwork=true){
@@ -189,7 +186,7 @@
     const header=document.querySelector('.matrix-header'),brand=header.querySelector('.brand-pill');
     const matrix=document.querySelector('#work-matrix');
     header.dataset.entrance=reduced.matches?'still':'entering';
-    if(reduced.matches){root.classList.remove('gallery-enter-pending');if(matrix)matrix.dataset.orbEntrance='still';releaseQuote();return;}
+    if(reduced.matches){if(matrix)matrix.dataset.orbEntrance='still';releaseQuote();return;}
     function animate(element,frames,duration,delay=0,curve=ease){
       const animation=element.animate(frames,{duration,delay,easing:curve,fill:'both'});
       headerAnimations.push(animation);return animation;
@@ -203,8 +200,8 @@
       {width:(brand.offsetHeight+(brand.clientWidth-brand.offsetHeight)*.08)+'px',opacity:1,offset:.12},
       {width:brand.getBoundingClientRect().width+'px',opacity:1,offset:1}],440,456);
     header.querySelectorAll('.section-tab').forEach((tab,index)=>animate(tab,[
-      {opacity:0,transform:'perspective(650px) rotateX(-86deg)'},
-      {opacity:1,transform:'perspective(650px) rotateX(0deg)'}
+      {opacity:0,visibility:'hidden',transform:'perspective(650px) rotateX(-86deg)'},
+      {opacity:1,visibility:'visible',transform:'perspective(650px) rotateX(0deg)'}
     ],420,index*90));
     const clock=animate(header.querySelector('.brand-quote'),[{visibility:'hidden'},{visibility:'hidden'}],956);
     clock.finished.then(()=>{if(run!==generation)return;clock.cancel();releaseQuote();}).catch(()=>{});
@@ -213,16 +210,16 @@
       headerAnimations.forEach(animation=>animation.cancel());headerAnimations=[];header.dataset.entrance='complete';
     });
     if(matrix&&withArtwork)playArtwork(matrix,run);
-    root.classList.remove('gallery-enter-pending');
   }
   function playArtwork(matrix,run){
     if(reduced.matches){matrix.dataset.orbEntrance='still';return;}
       const orbs=[...matrix.querySelectorAll(':scope > .work-orb')];
+      if(!orbs.length)return;
       const columns=Math.max(1,Math.round(matrix.clientWidth/(orbs[0]?.offsetWidth||1)));
       matrix.dataset.orbEntrance='entering';
       orbs.forEach((orb,index)=>orbAnimations.push(orb.animate([
-        {opacity:0,scale:'.86',translate:'0 8px'},
-        {opacity:1,scale:'1',translate:'0 0'}
+        {opacity:0,visibility:'hidden',scale:'.86',translate:'0 8px'},
+        {opacity:1,visibility:'visible',scale:'1',translate:'0 0'}
       ],{duration:580,delay:380+Math.floor(index/columns)*110+(index%columns)*36,easing:ease,fill:'both'})));
       Promise.all(orbAnimations.map(animation=>animation.finished.catch(()=>{}))).then(()=>{
         if(run!==generation)return;
@@ -231,37 +228,38 @@
   }
   function prepareShell(){
     const brand=document.querySelector('.brand-pill');
-    root.classList.remove('gallery-enter-pending');
     const style=getComputedStyle(brand);
     shell=document.createElement('span');shell.className='gallery-brand-shell';shell.setAttribute('aria-hidden','true');
     shell.style.borderColor=style.borderTopColor;shell.style.borderWidth=style.borderTopWidth;shell.style.backgroundColor=style.backgroundColor;
     brand.prepend(shell);brand.classList.add('gallery-brand-entrance');
   }
-  async function init(){
+  function headerStill(){
+    document.querySelector('.matrix-header').dataset.entrance='still';
     const matrix=document.querySelector('#work-matrix');
-    const independentMenu=matrix&&matchMedia('(max-width: 600px)').matches;
-    if(independentMenu){
-      if(!reduced.matches)matrix.dataset.orbEntrance='pending';
+    if(matrix)matrix.dataset.orbEntrance='still';
+    releaseQuote();
+  }
+  // Start the header as soon as its DOM exists. Neither JSON nor image
+  // decoding should hold the menu. A single render event starts the wave.
+  const matrix=document.querySelector('#work-matrix');
+  function firstRender(){
+    if(!matrix?.querySelector('.work-orb'))return;
+    removeEventListener('gallery:rendered',firstRender);
+    if(window.GalleryWorkNavigation?.isReturn())return;
+    try{playArtwork(matrix,generation);}catch{cancel();headerStill();}
+  }
+  try{
+    if(!Element.prototype.animate || window.GalleryWorkNavigation?.isReturn() ||
+       performance.now()>1200 || document.querySelector('.matrix-header:focus-within')){
+      headerStill();
+    }else{
       prepareShell();
       play(false);
+      if(matrix){addEventListener('gallery:rendered',firstRender);firstRender();}
     }
-    try {
-      if(!independentMenu)await document.fonts.ready;
-      if(matrix)await window.GalleryArtwork.ready;
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-      if(matrix)await Promise.all([...matrix.querySelectorAll('img')].map(image=>image.decode().catch(()=>{})));
-      if(independentMenu)playArtwork(matrix,generation);
-      else {prepareShell();play();}
-    } catch(error) {
-      if(!independentMenu)throw error;
-      matrix.dataset.orbEntrance='error';
-    }
-  }
-  document.addEventListener('DOMContentLoaded',()=>init().catch(error=>{
-    cancel();root.classList.remove('gallery-enter-pending');releaseQuote();console.error('Gallery entrance:',error);
-  }),{once:true});
+  }catch{cancel();headerStill();}
   addEventListener('pageshow',event=>{if(event.persisted&&shell&&!window.GalleryWorkNavigation?.isReturn(event)){gate.quoteReady=false;play();}});
-  reduced.addEventListener('change',()=>{if(reduced.matches){++generation;cancel();root.classList.remove('gallery-enter-pending');releaseQuote();}});
+  reduced.addEventListener('change',()=>{if(reduced.matches){++generation;cancel();headerStill();}});
 })();
 
 /* GARDARI_MOBILE_1_1_0 */

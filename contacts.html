@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <script>/* Gallery compact layout before first paint. */
-(()=>{document.documentElement.classList.add('gallery-enter-pending');try{const f=frameElement,local=['127.0.0.1','localhost','[::1]'].includes(location.hostname);const review=f&&((['preview','compare-preview'].includes(f.id)&&f.closest('.device-shell.is-tablet'))||(local&&f.closest('#tablet')));if(matchMedia('(min-width:601px) and (max-width:1399px)').matches&&((matchMedia('(any-pointer:coarse)').matches&&Math.min(screen.width,screen.height)>=600)||review||(local&&new URLSearchParams(location.search).get('tablet_preview')==='1')))document.documentElement.classList.add('gallery-tablet');if(matchMedia('(min-width:601px) and (max-width:1100px) and (orientation:portrait)').matches&&(matchMedia('(any-pointer:coarse)').matches||review||(local&&new URLSearchParams(location.search).get('tablet_preview')==='1')))document.documentElement.classList.add('gallery-tablet-portrait');}catch{}})();
+(()=>{try{const f=frameElement,local=['127.0.0.1','localhost','[::1]'].includes(location.hostname);const review=f&&((['preview','compare-preview'].includes(f.id)&&f.closest('.device-shell.is-tablet'))||(local&&f.closest('#tablet')));if(matchMedia('(min-width:601px) and (max-width:1399px)').matches&&((matchMedia('(any-pointer:coarse)').matches&&Math.min(screen.width,screen.height)>=600)||review||(local&&new URLSearchParams(location.search).get('tablet_preview')==='1')))document.documentElement.classList.add('gallery-tablet');if(matchMedia('(min-width:601px) and (max-width:1100px) and (orientation:portrait)').matches&&(matchMedia('(any-pointer:coarse)').matches||review||(local&&new URLSearchParams(location.search).get('tablet_preview')==='1')))document.documentElement.classList.add('gallery-tablet-portrait');}catch{}})();
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,12 +11,12 @@
   <link rel="canonical" href="https://gallery.gardari.art/contacts.html">
   <title>Галерея Гардари</title>
   <!-- Gallery sharing preview: original square artwork, no crop. -->
-  <meta name="description" content="Авторская галерея Дениса Гардари: живопись, цифровое искусство и художественное стекло.">
+  <meta name="description" content="Как связаться с Галереей Гардари по вопросам приобретения работ, посещения и сотрудничества. Екатеринбург, ул. Азина, 22/2.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Галерея Гардари">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Галерея Гардари">
-  <meta property="og:description" content="Авторская галерея Дениса Гардари: живопись, цифровое искусство и художественное стекло.">
+  <meta property="og:description" content="Как связаться с Галереей Гардари по вопросам приобретения работ, посещения и сотрудничества. Екатеринбург, ул. Азина, 22/2.">
   <meta property="og:url" content="https://gallery.gardari.art/contacts.html">
   <meta property="og:image" content="https://gallery.gardari.art/vmg-designer-assets/831e9f3d526bfe08bae9e77b625d9c50a4f03a43e89ddf9b22daa63d2c5a3a2c.jpg">
   <meta property="og:image:secure_url" content="https://gallery.gardari.art/vmg-designer-assets/831e9f3d526bfe08bae9e77b625d9c50a4f03a43e89ddf9b22daa63d2c5a3a2c.jpg">
@@ -26,43 +26,63 @@
   <meta property="og:image:alt" content="Картина Дениса Гардари «Цветет сирень»">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Галерея Гардари">
-  <meta name="twitter:description" content="Авторская галерея Дениса Гардари: живопись, цифровое искусство и художественное стекло.">
+  <meta name="twitter:description" content="Как связаться с Галереей Гардари по вопросам приобретения работ, посещения и сотрудничества. Екатеринбург, ул. Азина, 22/2.">
   <meta name="twitter:image" content="https://gallery.gardari.art/vmg-designer-assets/831e9f3d526bfe08bae9e77b625d9c50a4f03a43e89ddf9b22daa63d2c5a3a2c.jpg">
   <meta name="twitter:image:alt" content="Картина Дениса Гардари «Цветет сирень»">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
   <link rel="preload" href="assets/JetBrainsMono-cyrillic-400-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="legacy.css?v=works-cb1505b048">
-  <link rel="stylesheet" href="matrix.css?v=works-cb1505b048">
-  <link rel="stylesheet" href="gallery-editor.css?v=works-cb1505b048">
-  <link rel="stylesheet" href="gallery-section.css?v=works-cb1505b048">
-  <link rel="stylesheet" href="section-pages.css?v=works-cb1505b048">
-  <link rel="stylesheet" href="artwork-panel.css?v=works-cb1505b048">
-  <link rel="stylesheet" href="contacts.css?v=works-cb1505b048">
-  <script src="gallery-settings.js?v=works-cb1505b048" defer></script>
-  <script src="gallery-customization.js?v=works-cb1505b048" defer></script>
-  <script src="quote-phrases.js?v=works-cb1505b048" defer></script>
-  <script src="header-quote.js?v=works-cb1505b048" defer></script>
-  <script src="gallery-header.js?v=works-cb1505b048" defer></script>
-  <script src="section-pages-data.js?v=works-cb1505b048" defer></script>
-  <script src="artwork-panel.js?v=works-cb1505b048" defer></script>
-  <script src="section-pages.js?v=works-cb1505b048" defer></script>
-  <script src="gallery-section.js?v=works-cb1505b048" defer></script>
+  <link rel="stylesheet" href="legacy.css?v=works-77040b4915">
+  <link rel="stylesheet" href="matrix.css?v=works-77040b4915">
+  <link rel="stylesheet" href="gallery-editor.css?v=works-77040b4915">
+  <link rel="stylesheet" href="gallery-section.css?v=works-77040b4915">
+  <link rel="stylesheet" href="section-pages.css?v=works-77040b4915">
+  <link rel="stylesheet" href="artwork-panel.css?v=works-77040b4915">
+  <link rel="stylesheet" href="contacts.css?v=works-77040b4915">
+  <script src="gallery-settings.js?v=works-77040b4915" defer></script>
+  <script src="gallery-customization.js?v=works-77040b4915" defer></script>
+  <script src="quote-phrases.js?v=works-77040b4915" defer></script>
+  <script src="header-quote.js?v=works-77040b4915" defer></script>
+  <script src="gallery-header.js?v=works-77040b4915" defer></script>
+  <script src="section-pages-data.js?v=works-77040b4915" defer></script>
+  <script src="artwork-panel.js?v=works-77040b4915" defer></script>
+  <script src="section-pages.js?v=works-77040b4915" defer></script>
+  <script src="gallery-section.js?v=works-77040b4915" defer></script>
+  <style>:root{--tile-size:60.573333700000006px;--header-side-inset:0px;--header-part-gap:15px;--header-tab-gap:4px;--header-gap:33px;--badge-size:21.84px;--matrix-top-offset:150px;--work-circle-size:107.1225px}</style>
 </head>
-<body class="gallery-page section-page contacts-page" data-section-pages="1" data-gallery-sections="1" data-page="contacts" data-gallery-editor="1" data-gallery-composition="1" data-gallery-scroll="1" data-gallery-carousel="1" data-gallery-version="1.0">
+<body class="is-section-page gallery-page section-page contacts-page" data-section-pages="1" data-gallery-sections="1" data-page="contacts" data-gallery-editor="1" data-gallery-composition="1" data-gallery-scroll="1" data-gallery-carousel="1" data-gallery-version="1.0">
   <main class="matrix-shell">
     <h1 class="visually-hidden" id="page-title">Контакты</h1>
     <section class="matrix-frame" aria-label="Контакты">
       <div class="matrix-pack" id="matrix-pack">
         <header class="matrix-header">
-          <a class="brand-pill" href="./index.html?v=1.3.5-bd99544fad8f" aria-label="Главная галереи" aria-describedby="quote-accessible">
+          <a class="brand-pill" href="./index.html" aria-label="Главная галереи" aria-describedby="quote-accessible">
             <span class="brand-disc"><svg class="brand-pill-logo" viewBox="88 112 306 303" aria-hidden="true" focusable="false"><image href="assets/gallery-logo-original.png" width="490" height="490"></image></svg></span>
             <span class="brand-quote" id="brand-quote"><span class="visually-hidden" id="quote-accessible"></span><span class="quote-measure" aria-hidden="true"></span><span class="quote-typed" aria-hidden="true"></span></span>
           </a>
-          <nav class="section-tabs" aria-label="Разделы галереи"><div class="tab-strip" id="section-tabs"></div></nav>
+          <nav class="section-tabs" aria-label="Разделы галереи"><div class="tab-strip" id="section-tabs"><a class="section-tab static-tab" data-menu="home" href="index.html"><span class="tab-number" aria-hidden="true">01</span><span class="tab-name">Главная</span></a><a class="section-tab static-tab" data-menu="gallery" href="gallery.html"><span class="tab-number" aria-hidden="true">02</span><span class="tab-name">Галерея</span></a><a class="section-tab static-tab" data-menu="painting" href="painting.html"><span class="tab-number" aria-hidden="true">03</span><span class="tab-name">Живопись</span></a><a class="section-tab static-tab" data-menu="digital" href="digital.html"><span class="tab-number" aria-hidden="true">04</span><span class="tab-name">Диджитал</span></a><a class="section-tab static-tab" data-menu="glass" href="glass.html"><span class="tab-number" aria-hidden="true">05</span><span class="tab-name">Стекло</span></a><a class="section-tab static-tab" data-menu="artist" href="artist.html"><span class="tab-number" aria-hidden="true">06</span><span class="tab-name">Художник</span></a><a class="section-tab static-tab" data-menu="contacts" href="contacts.html" aria-current="page"><span class="tab-number" aria-hidden="true">07</span><span class="tab-name">Контакты</span></a></div></nav>
         </header>
         <div class="gallery-layout" id="gallery-layout">
           <div class="gallery-text">
-            <div class="gallery-stack" id="gallery-stack"></div>
+            <div class="gallery-stack" id="gallery-stack"><article class="initial-pair"><h2>Денис Гардари</h2>
+      <a class="initial-image" href="assets/contacts-author.jpg"><img src="assets/contacts-author.jpg" alt="Денис Гардари" width="2173" height="1449" style="aspect-ratio:auto 2173 / 1449" srcset="vmg-designer-assets/3bcbd26288c93307ab26d8d5e39727ba1d831698daa8e6bb05f3737e7a7f35fc.webp 320w, vmg-designer-assets/a9029837a26ea0f83e5ab692913723f69222c9a5879789906c65f3bca2110566.webp 640w, vmg-designer-assets/c5bceb28eb1800340a2b90539f0914ad62a7f7fccf28af6d18937cb892cd5156.webp 1280w, assets/contacts-author.jpg 2173w" sizes="(max-width: 700px) 90vw, 482px"
+      fetchpriority="high" decoding="async"></a>
+      <div class="initial-copy"><p>По вопросам приобретения работ, посещения галереи и сотрудничества напишите в галерею.</p><div class="gallery-block-actions"><a class="gallery-action-button" href="mailto:gallery@gardari.art">gallery@gardari.art</a></div></div></article>
+<article class="initial-pair"><h2>Арт Галерея</h2>
+      <a class="initial-image" href="assets/contacts-gallery.jpg"><img src="assets/contacts-gallery.jpg" alt="Галерея Гардари" width="2713" height="2713" style="aspect-ratio:auto 2713 / 2713" srcset="vmg-designer-assets/4d05e1370b8b729cee87f4d0a65b435593267c03d44629118bedc774030f5994.webp 320w, vmg-designer-assets/12714dc29e5eee9ca40d0a35eda89eac0a97232ad08855f70183d575a0c396f3.webp 640w, vmg-designer-assets/bf4f37e3370a8c5c74ff60f9da909391dc82c4594339ac550f383af0e819e337.webp 1280w, assets/contacts-gallery.jpg 2713w" sizes="(max-width: 700px) 90vw, 482px"
+      loading="lazy" decoding="async"></a>
+      <div class="initial-copy"><p>Екатеринбург, ул. Азина, 22/2, ЖК «Мельница».</p><p>Отдельный вход в двухэтажное помещение с обратной стороны центрального входа в ЖК, большая стеклянная дверь. Пройти можно как с ул. Свердлова, так и с ул. Азина.</p><div class="gallery-block-actions"><a class="gallery-action-button" href="https://yandex.ru/maps/org/artel_gardari/245282886545/">ГАЛЕРЕЯ НА ЯНДЕКС КАРТАХ</a><a class="gallery-action-button" href="assets/gallery-route-original.png">СХЕМА ПРОХОДА</a></div></div></article>
+<article class="initial-pair"><h2>Блог Публикации</h2>
+      <a class="initial-image" href="assets/contacts-blog.jpg"><img src="assets/contacts-blog.jpg" alt="Блог" width="2048" height="2048" style="aspect-ratio:auto 2048 / 2048" srcset="vmg-designer-assets/0257ee0a8d2cb998ebe11bb5047dae19af133302b7a5297f63e504f87417c3f8.webp 320w, vmg-designer-assets/63320a94ada963e4709023455d274f4e52738bda98ec844950e1e5b2876d9d87.webp 640w, vmg-designer-assets/117d709d50191aa641440755f6bef2502454bc523c1a7f021f86f6d9259c1768.webp 1280w, assets/contacts-blog.jpg 2048w" sizes="(max-width: 700px) 90vw, 482px"
+      loading="lazy" decoding="async"></a>
+      <div class="initial-copy"><p>Мои статьи, эссе, заметки и тексты лекций разных лет. Я пишу об искусстве, культуре, истории, философии, человеческом мышлении, обществе и переменах, которые происходят в современном мире.</p><div class="gallery-block-actions"><a class="gallery-action-button" href="https://t.me/gardariart">ТЕЛЕГРАМ-КАНАЛ · @GARDARIART</a><a class="gallery-action-button" href="https://blog.gardari.art/">ПЕРЕЙТИ НА БЛОГ</a></div></div></article>
+<article class="initial-pair"><h2>Клуб Гардари</h2>
+      <a class="initial-image" href="assets/contacts-club.jpg"><img src="assets/contacts-club.jpg" alt="Клуб Гардари" width="2048" height="1852" style="aspect-ratio:auto 2048 / 1852" srcset="vmg-designer-assets/5334ca344f3340418b65b2df51b034b9361364145eae32b725816788e6760b03.webp 320w, vmg-designer-assets/a4b6c42f149eb071f7eff05d8e4f87c13d45362eb04d427e216bc61cb0ca55c8.webp 640w, vmg-designer-assets/8f14c0d235d325bcde9c4cb9bf0c2ccf2d1e5070bfb071d50cd139849c1cf07d.webp 1280w, assets/contacts-club.jpg 2048w" sizes="(max-width: 700px) 90vw, 482px"
+      loading="lazy" decoding="async"></a>
+      <div class="initial-copy"><p>У Клуба два пространства. </p><p>Первое — живые встречи, лекции и разговоры, где можно познакомиться, обсудить интересную тему, поделиться мыслями. </p><p>Второе — интернет-площадка с записями лекций, курсами и другими материалами, к которым можно возвращаться. </p><p>Есть и свой архив: лекционные циклы о русском авангарде, рождении современного искусства, творческом процессе, развитии культуры и цивилизаций.</p><div class="gallery-block-actions"><a class="gallery-action-button" href="https://club.gardari.art/">ПЕРЕЙТИ НА СТРАНИЦУ КЛУБА</a></div></div></article>
+<article class="initial-pair"><h2>Концептуальное Бюро</h2>
+      <a class="initial-image" href="assets/contacts-bureau.jpg"><img src="assets/contacts-bureau.jpg" alt="КБ" width="1365" height="2048" style="aspect-ratio:auto 1365 / 2048" srcset="vmg-designer-assets/1d428ca1acea7f7c16feed8d1d2bce9bef7e54260f1230a9661a8f207dd648ae.webp 213w, vmg-designer-assets/dc82c2e88670873bb0dfa074d8e387c38be274071a5b07a3a154321a34b3ac4a.webp 427w, vmg-designer-assets/4a137300f9b4f65619105a57f059898fba32bb9fbf4b3e2659df205d7bd75c1c.webp 853w, assets/contacts-bureau.jpg 1365w" sizes="(max-width: 700px) 90vw, 482px"
+      loading="lazy" decoding="async"></a>
+      <div class="initial-copy"><p>Наше поле деятельности достаточно широко: пространства и территории, бизнес-продукты и сервисы, образование и общественные инициативы. </p><p>Мы работаем там, где для создания сильного проекта необходимо соединить разные области знаний, профессиональные компетенции и способы мышления. </p><p>К нам можно прийти с новой идеей, готовым заданием или действующим проектом, который хочется развить. Мы можем взять существенную разработку на себя, работать вместе с инициатором или усилить уже существующую команду.</p><div class="gallery-block-actions"><a class="gallery-action-button" href="https://kb.gardari.art/">ПЕРЕЙТИ НА САЙТ КБ</a></div></div></article></div>
           </div>
           <aside class="gallery-visual" id="gallery-visual" aria-label="Фотографии раздела"></aside>
         </div>
@@ -93,7 +113,7 @@
   <span class="gardari-consent-copyright">© 2026 Гардари</span>
   <a class="gardari-consent-footer-link gardari-footer-policy" href="https://gardari.art/legal/privacy/"
      target="_blank" rel="noopener noreferrer" aria-label="Политика обработки персональных данных">Политика персональных данных</a>
-  <a class="gardari-consent-footer-link gardari-footer-contacts" href="contacts.html?legal=open&v=1.3.5-bd99544fad8f#gardari-legal-details" aria-controls="gardari-legal-details" aria-expanded="false" data-show-legal
+  <a class="gardari-consent-footer-link gardari-footer-contacts" href="contacts.html?legal=open#gardari-legal-details" aria-controls="gardari-legal-details" aria-expanded="false" data-show-legal
     >Реквизиты и контакты</a>
 </footer>
       </div>
@@ -111,8 +131,8 @@
     <div class="drawer-scroll" id="drawer-content"></div>
   </dialog>
 <!-- VMG-DESIGNER:START -->
-<script defer src="vmg-designer-data.js?v=works-cb1505b048"></script>
-<script defer src="vmg-designer-runtime.js?v=works-cb1505b048"></script>
+<script defer src="vmg-designer-data.js?v=works-77040b4915"></script>
+<script defer src="vmg-designer-runtime.js?v=works-77040b4915"></script>
 <!-- VMG-DESIGNER:END -->
 <section class="gardari-consent-panel" id="gardari-consent-panel" role="dialog"
  aria-labelledby="gardari-consent-title" aria-describedby="gardari-consent-description" hidden>

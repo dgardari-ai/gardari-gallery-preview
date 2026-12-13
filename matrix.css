@@ -85,7 +85,7 @@
 .section-tab:disabled { opacity:1;cursor:default; }
 .tab-outline { position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none; }
 .tab-outline path { fill:var(--tile-fill,var(--almost));stroke:var(--tile-stroke,var(--ink));stroke-width:var(--header-stroke-width);stroke-linejoin:round;vector-effect:non-scaling-stroke; }
-.section-tab[aria-pressed="true"] .tab-outline path { fill:var(--tile-active-fill,var(--paper)); }
+.section-tab[aria-current] .tab-outline path { fill:var(--tile-active-fill,var(--paper)); }
 .tab-number {
   position:absolute;left:0;top:0;
   display:grid;place-items:center;
@@ -93,7 +93,7 @@
   background:var(--badge-fill,var(--ink));color:var(--badge-ink,#e4e6e8);
   font:400 9.1px/1 var(--label-font);letter-spacing:-.09em;
 }
-.section-tab[aria-pressed="true"] .tab-number { background:var(--badge-active-fill,var(--accent));color:var(--badge-active-ink,var(--ink)); }
+.section-tab[aria-current] .tab-number { background:var(--badge-active-fill,var(--accent));color:var(--badge-active-ink,var(--ink)); }
 .tab-name {
   color:var(--tile-ink,var(--ink));
   position:absolute;left:2.1px;right:2.1px;bottom:9.1px;
@@ -101,7 +101,7 @@
   font:500 7px/1.05 var(--label-font);letter-spacing:-.03em;
   text-transform:uppercase;
 }
-.section-tab:enabled:active { scale:.97;translate:0 2px;filter:brightness(.97); }
+.section-tab:not(:disabled):active { scale:.97;translate:0 2px;filter:brightness(.97); }
 .section-tab:focus-visible { outline:2px solid var(--blue-deep);outline-offset:5px; }
 .work-matrix {
   display:grid;grid-template-columns:repeat(var(--matrix-columns),var(--work-circle-size));
@@ -195,18 +195,13 @@
 .gallery-nav-scroll:disabled{opacity:.3;cursor:default}
 .gallery-nav-scroll:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px}
 @media(hover:hover){.gallery-nav-scroll:enabled:hover{background:var(--almost)}}
-.gallery-nav-scroll:enabled:active{transform:scale(.97)}
+.gallery-nav-scroll:not(:disabled):active{transform:scale(.97)}
 .brand-quote[data-quote-fit="overflow"]:focus-visible{outline:1px solid var(--blue-deep);outline-offset:1px}
 
 :root { --content-button-height:43.2px; }
 .drawer-next { min-height:var(--content-button-height);padding-block:6px; }
 
 /* Approved shared header entrance and Home-only artwork wave. */
-/* Prototype-only motion layer; authored geometry and assets are unchanged. */
-.gallery-enter-pending .brand-pill {border-color:transparent!important;background:transparent!important}
-.gallery-enter-pending .brand-disc,.gallery-enter-pending .section-tab,.gallery-enter-pending .brand-quote {opacity:0}
-.gallery-enter-pending #work-matrix > .work-orb,
-#work-matrix[data-orb-entrance="pending"] > .work-orb {opacity:0}
 .gallery-brand-entrance {position:relative;isolation:isolate;border-color:transparent!important;background:transparent!important}
 .gallery-brand-shell {position:absolute;left:-1px;top:-1px;height:calc(100% + 2px);width:calc(100% + 2px);box-sizing:border-box;border-style:solid;border-radius:inherit;pointer-events:none;z-index:-1}
 .brand-disc {transform-origin:center center}
@@ -214,11 +209,11 @@
 .section-tab .tab-outline path {transition:fill 120ms ease-out}
 .section-tab .tab-number {transition:background-color 120ms ease-out}
 @media(hover:hover) and (pointer:fine) {
-  .section-tab:not([aria-pressed="true"]):hover .tab-outline path {fill:#424448}
-  .section-tab:not([aria-pressed="true"]):hover .tab-number {background-color:#424448}
+  .section-tab:not([aria-current]):hover .tab-outline path {fill:#424448}
+  .section-tab:not([aria-current]):hover .tab-number {background-color:#424448}
 }
-.section-tab[aria-pressed="true"]:enabled:active {scale:1;translate:0 0;filter:none}
-.section-tab:not([aria-pressed="true"]):enabled:active {scale:.97;translate:0 1px;filter:none}
+.section-tab[aria-current]:not(:disabled):active {scale:1;translate:0 0;filter:none}
+.section-tab:not([aria-current]):not(:disabled):active {scale:.97;translate:0 1px;filter:none}
 
 /* GARDARI_MOBILE_1_1_0: accepted phone-only styles. */
 /* Phone-menu trial 04: original logo + seven original tiles, 4 x 2.
@@ -308,7 +303,7 @@
     font-weight: 600 !important;
     line-height: 1.05 !important;
     letter-spacing: -.045em !important;
-    white-space: nowrap !important;
+    white-space: normal !important;
   }
 }
 
@@ -325,7 +320,7 @@
   .phone-gallery-flow.contacts-page .gallery-block-actions {
     gap: var(--phone-contact-gap, 14.67px) !important;
   }
-  .phone-gallery-flow .matrix-header::before {
+  .is-section-page:not(.artwork-page) .matrix-header::before {
     left: calc((100% - 100vw) / 2) !important;
     right: auto !important;
     width: 100vw !important;
@@ -536,7 +531,7 @@
   .is-section-page .matrix-header {
     top: max(var(--section-menu-current-top), calc(20px + env(safe-area-inset-top, 0px))) !important;
   }
-  .phone-gallery-flow .matrix-header::before {
+  .is-section-page:not(.artwork-page) .matrix-header::before {
     top: -100vh !important;
     background: #fff !important;
   }
@@ -588,7 +583,7 @@ html.gallery-tablet-portrait .is-section-page .matrix-header {
     transform: translateX(-50%) !important;
   }
 
-html.gallery-tablet-portrait .matrix-header > .brand-pill {
+html.gallery-tablet-portrait .matrix-header > .brand-pill:not(.work-return) {
     display: grid !important;
     place-items: center !important;
     width: var(--phone-menu-tile) !important;
@@ -602,7 +597,7 @@ html.gallery-tablet-portrait .matrix-header > .brand-pill {
     border-radius: 50% !important;
   }
 
-html.gallery-tablet-portrait .matrix-header .brand-disc {
+html.gallery-tablet-portrait .matrix-header > .brand-pill:not(.work-return) .brand-disc {
     width: 100% !important;
     height: 100% !important;
     margin: 0 !important;
@@ -619,7 +614,7 @@ html.gallery-tablet-portrait .matrix-header .tab-strip {
     display: contents !important;
   }
 
-html.gallery-tablet-portrait .matrix-header .section-tab {
+html.gallery-tablet-portrait body:not(.artwork-page) .matrix-header .section-tab {
     width: 100% !important;
     height: var(--phone-menu-tile) !important;
     min-width: 0 !important;
@@ -656,7 +651,7 @@ html.gallery-tablet-portrait .phone-gallery-flow.contacts-page .gallery-block-ac
     gap: var(--phone-contact-gap, 14.67px) !important;
   }
 
-html.gallery-tablet-portrait .phone-gallery-flow .matrix-header::before {
+html.gallery-tablet-portrait .is-section-page:not(.artwork-page) .matrix-header::before {
     left: calc((100% - 100vw) / 2) !important;
     right: auto !important;
     width: 100vw !important;
@@ -867,7 +862,7 @@ html.gallery-tablet-portrait .is-section-page .matrix-header {
     top: max(var(--section-menu-current-top), calc(20px + env(safe-area-inset-top, 0px))) !important;
   }
 
-html.gallery-tablet-portrait .phone-gallery-flow .matrix-header::before {
+html.gallery-tablet-portrait .is-section-page:not(.artwork-page) .matrix-header::before {
     top: -100vh !important;
     background: #fff !important;
   }
@@ -1046,7 +1041,7 @@ html.gallery-tablet :is(body:not([data-page]),body[data-page="home"]) .matrix-he
 }
 .gardari-consent-links { display: grid; align-content: center; justify-items: start; gap: 4px; min-width: 0; }
 .gardari-consent-actions .gardari-consent-links > :is(a, button) {
-  min-height: 0;
+  display:inline-flex;align-items:center;min-height:24px;
   padding: 0;
   margin: 0;
   color: var(--body);
@@ -1117,7 +1112,7 @@ html.gallery-tablet :is(body:not([data-page]),body[data-page="home"]) .matrix-he
   font: 400 9px/1.5 var(--mono);
   text-transform: uppercase;
 }
-.gardari-consent-footer a { text-underline-offset: 3px; }
+.gardari-consent-footer a { display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px; }
 .gardari-consent-footer a:hover { color: var(--ink); }
 
 /* The Gallery owns its field, breakpoints and natural document end. */
@@ -1164,3 +1159,37 @@ body:not(.gallery-page) .gardari-consent-footer {
 @media (max-width:600px) {
   body:not(.gallery-page) .gardari-consent-footer { padding-top:28px; }
 }
+
+/* Restore native links without changing the existing tab geometry. */
+.section-tab[aria-current] .tab-name {color:var(--tile-active-ink,var(--ink))}
+.section-tab {text-decoration:none}
+.tab-name {overflow-wrap:anywhere;white-space:normal;}
+.gardari-consent-footer a {height:auto}
+.gardari-consent-panel .gardari-consent-necessary {min-height:24px}
+@media (max-width:600px) {
+  .gardari-consent-footer {row-gap:3px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .section-tab .tab-outline path,.section-tab .tab-number {transition:none}
+}
+
+.static-tab {background:var(--tile-fill,var(--ink));border-radius:8px}
+.static-tab[aria-current] {background:var(--tile-active-fill,var(--accent))}
+.static-tab .tab-name {color:var(--tile-ink,var(--paper))}
+@media (max-width:600px){
+  .matrix-header .tab-name {max-width:100%}
+}
+
+/* Reserve the same compact rail before the deferred settings and section data arrive. */
+@media(max-width:600px){
+  :root {--section-menu-current-top:var(--home-shell-top);--section-menu-width:calc(100vw - 48px)}
+  @supports (width:round(down, 10px, 2px)) {
+    :root {
+      --section-menu-width:round(down, calc(100vw - 48px), var(--work-circle-size));
+      --phone-menu-tile:calc((var(--section-menu-width) - 3 * var(--phone-menu-gap)) / 4);
+    }
+    body:not(.artwork-page) .matrix-pack {max-width:round(down, calc(100vw - 48px), var(--work-circle-size))}
+  }
+}
+html.gallery-tablet-portrait {--section-menu-current-top:var(--home-shell-top)}

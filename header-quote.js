@@ -85,7 +85,12 @@
   function measureWith(style) {
     context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     if ('fontKerning' in context) context.fontKerning = style.fontKerning;
-    if ('fontStretch' in context) context.fontStretch = style.fontStretch;
+    // Computed CSS commonly returns a percentage, Canvas accepts named stretches.
+    if ('fontStretch' in context) {
+      const stretch = style.fontStretch;
+      context.fontStretch = /^(normal|(?:ultra-|extra-|semi-)?(?:expanded|condensed))$/.test(stretch)
+        ? stretch : 'normal';
+    }
     const spacing = parseFloat(style.letterSpacing) || 0;
     const wordSpacing = parseFloat(style.wordSpacing) || 0;
     return line => context.measureText(line).width

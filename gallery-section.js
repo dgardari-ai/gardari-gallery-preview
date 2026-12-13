@@ -31,13 +31,20 @@
   }
   function actionMarkup(slide){
     const contacts=document.body.dataset.page==='contacts';
-    const links=(slide.actions||[]).map((action,index)=>{
+    const actions=(slide.actions||[]).map((action,index)=>{
       if(!contacts){try{const url=new URL(action.href,location.href);if(!['https:','http:'].includes(url.protocol))return '';return `<a class="gallery-action-button" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(action.label)}</a>`;}catch{return '';}}
       const prefix=`page:contacts:action:${slide.id}:${index}:`,label=value(prefix+'label',action.label),href=value(prefix+'href',action.href||''),attr=`data-contact-action="${esc(slide.id)}-${index}"`;
       if(action.type==='photo')return `<button type="button" class="gallery-action-button contacts-route" ${attr} data-contact-photo="${esc(action.image)}" data-contact-alt="${esc(action.alt)}">${esc(label)}</button>`;
-      if(!href)return `<button type="button" class="gallery-action-button" ${attr} aria-disabled="true">${esc(label)}</button>`;
+      if(!href)return '';
       try{const url=new URL(href,location.href);if(!['https:','http:','mailto:'].includes(url.protocol))return '';return `<a class="${action.type==='email'?'contacts-email':'gallery-action-button'}" ${attr} href="${esc(url.href)}"${url.protocol==='mailto:'?'':' target="_blank" rel="noopener noreferrer"'}>${esc(label)}</a>`;}catch{return '';}
-    }).join('');
+    });
+    if(slide.id==='contacts-1'){
+      actions.push('<a class="gallery-action-button gallery-inbox" href="mailto:gallery@gardari.art">gallery@gardari.art</a>');
+    }
+    if(slide.id==='events'){
+      actions.push('<a class="gallery-action-button" href="mailto:gallery@gardari.art?subject='+encodeURIComponent('Посещение Галереи Гардари')+'">ДОГОВОРИТЬСЯ О ПОСЕЩЕНИИ</a>');
+    }
+    const links=actions.join('');
     return links?`<div class="gallery-block-actions">${links}</div>`:'';
   }
   function headingRows(title){
@@ -282,8 +289,19 @@
       const lastPhotoHeight=frames.at(-1).getBoundingClientRect().height;
       const lastPhotoBottom=Math.min(fixedRail(),innerHeight-lastPhotoHeight-24)+lastPhotoHeight;
       const exitTarget=Math.min(fixedRail()+(mode==='stack'?allHeaders:0)+24,lastPhotoBottom-48);
-      const exitSpace=(document.body.classList.contains('section-page')&&document.body.dataset.page!=='contacts'||photoMatrix)?0:Math.max(0,innerHeight-exitTarget-shellBottom);
+      const exitSpace=(document.body.classList.contains('section-page')||photoMatrix)?0:Math.max(0,innerHeight-exitTarget-shellBottom);
       layout.style.setProperty('--gallery-tail-space','0px');
+      // Do not let the final sticky headings cover the last contact action.
+      const lastAction=document.body.dataset.page==='contacts'&&bodies.at(-1).querySelector('.gallery-block-actions');
+      if(lastAction){
+        const clearance=fixedRail()+(mode==='stack'?allHeaders:0)+12;
+        layout.style.setProperty('--gallery-exit-space','0px');
+        const endSpace=document.documentElement.scrollHeight-lastAction.getBoundingClientRect().top-scrollY;
+        if(mode==='stack'&&innerHeight-endSpace<clearance){
+          // Release the stack in the final row instead of covering the action.
+          layout.dataset.stackMode=mode='flow';
+        }
+      }
       layout.style.setProperty('--gallery-exit-space',exitSpace+'px');
       setActive(active,false);paintLayering();paintClosingRule();
     }finally{configuring=false;}

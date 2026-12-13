@@ -325,3 +325,17 @@
     top: 0 !important;
   }
 }
+
+.work-image-dialog [role=status] {padding:20px;max-width:calc(100vw - 32px);font:16px/1.5 var(--display);color:var(--ink);background:var(--paper)}
+.work-image-dialog [hidden] {display:none!important}
+.work-details .drawer-buy {text-decoration:none;cursor:pointer}
+.work-detail .work-card-copy:is(:hover,:focus-visible) .work-card-title {text-decoration:underline}
+@media(min-width:601px) and (max-width:1100px) and (orientation:portrait) {
+  html.gallery-tablet-portrait body.artwork-page .matrix-header {
+    grid-template-rows:48px auto!important;
+    height:auto!important;
+  }
+  html.gallery-tablet-portrait .artwork-page .matrix-header .section-tab {
+    aspect-ratio:1;width:100%!important;height:auto!important;max-width:none
+  }
+}

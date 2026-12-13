@@ -87,7 +87,7 @@
 /* r09: Digital format prices clear the top of the button, not its centre line. */
 .drawer-meta-wrap.has-purchase.has-size-prices .drawer-meta {padding-bottom:calc(16.5px + 43.2px * .5 - .5px);}
 
-/* r10: purchase-contact popup, preview links intentionally not assigned. */
+/* Purchase contact dialog. */
 .purchase-dialog {position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:46px 28px 26px;border:1px solid #000;border-radius:5px;background:#fff;color:#000;box-shadow:none;}
 .purchase-dialog::backdrop {background:rgba(0,0,0,.3);}
 .purchase-close {position:absolute;right:12px;top:9px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:transparent;color:#000;font:400 25px/1 var(--display);}
@@ -107,3 +107,13 @@
 
 /* Accepted purchase portrait · 2026-10-31. */
 .purchase-dialog{padding-top:0;padding-inline:0;} .purchase-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:35% center;margin:0 0 24px;border:0;border-radius:4px 4px 0 0;} .purchase-message,.purchase-contacts{margin-inline:28px;} .purchase-close{top:12px;right:12px;z-index:2;background:#D8C62A;border:1px solid #000;border-radius:50%;}
+
+.purchase-email {font:14px/1.5 var(--mono);text-align:center;user-select:all;overflow-wrap:anywhere}
+.purchase-message {overflow-wrap:anywhere}
+.purchase-dialog .purchase-contacts a {text-align:center;text-decoration:none}
+@media (max-height:620px) {
+  .purchase-dialog {max-height:calc(100dvh - 16px)}
+  .purchase-dialog .purchase-close {position:sticky;top:8px;float:right;margin:8px 8px -40px 0}
+  .purchase-dialog .purchase-portrait {max-height:40dvh;margin-bottom:12px}
+  .purchase-message {margin-block-end:12px}
+}
